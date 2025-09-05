@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  voicevox:
+    image: voicevox/voicevox_engine:nvidia-latest
+    ports:
+      - "127.0.0.1:50021:50021"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
